@@ -1,0 +1,8 @@
+{
+  "request_id": "teste-0003-invalido",
+  "source": "teste-manual",
+  "responsavel": { "nome": "A", "whatsapp": "123", "email": "nao-e-email" },
+  "aluno": { "nome": "", "idade": 0, "publico": "crianca", "nivel": "voa" },
+  "periodos": [],
+  "consentimento_lgpd": false
+}

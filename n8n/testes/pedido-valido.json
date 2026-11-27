@@ -1,0 +1,13 @@
+{
+  "request_id": "teste-0001-crianca-medo",
+  "submitted_at": "2026-11-27T21:30:00.000Z",
+  "source": "teste-manual",
+  "page_url": "https://wallfelipe.github.io/oci-website/",
+  "responsavel": { "nome": "Maria Souza", "whatsapp": "5512981110000", "email": "maria.teste@example.com" },
+  "aluno": { "nome": "Pedro", "idade": 4, "publico": "crianca", "nivel": "tem_medo" },
+  "periodos": ["manha", "fim_de_semana"],
+  "professora_preferida": "sem_preferencia",
+  "mensagem": "Ele tem receio de colocar o rosto na água. Vamos passar o verão na ilha e queríamos começar logo.",
+  "consentimento_lgpd": true,
+  "user_agent": "curl"
+}

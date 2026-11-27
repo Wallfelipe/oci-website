@@ -13,15 +13,32 @@ Para usar um domínio próprio (ex.: `ondacertanatacao.com.br`), preencha **Cust
 
 ## Formulário (n8n)
 
-O formulário envia um POST em JSON para o webhook do n8n. Antes de divulgar o site, troque a constante no `index.html`:
+O formulário envia um POST em JSON para o webhook de produção do n8n, já configurado no `index.html`:
 
 ```js
-const N8N_WEBHOOK_URL = "https://SEU-N8N.app.n8n.cloud/webhook/onda-certa-aulas";
+const N8N_WEBHOOK_URL = "https://wall-unifecaf.app.n8n.cloud/webhook/onda-certa-aulas";
 ```
 
-pela URL de **produção** do nó Webhook (método POST, workflow ativo). No nó Webhook, em **Options → Allowed Origins (CORS)**, libere o domínio do site (ex.: `https://wallfelipe.github.io`), senão o navegador bloqueia o envio.
+São dois workflows na instância `wall-unifecaf`:
 
-Enquanto a URL não for configurada, o formulário mostra a mensagem de erro com os links de WhatsApp da Iris e da Iza, então ninguém fica sem caminho para entrar em contato.
+1. **Onda Certa · 1. Webhook de pedidos de aula**: valida e normaliza o pedido, ignora reenvios com o mesmo `request_id`, salva na data table `onda_certa_pedidos`, responde ao site com o protocolo e chama o workflow 2 sem esperar por ele.
+2. **Onda Certa · 2. Processar pedido (IA + avisos)**: consulta a região do DDD na BrasilAPI, classifica o pedido com IA (prioridade, resumo, tags, professora sugerida e rascunho de WhatsApp), grava a classificação na tabela e avisa a professora no Telegram, com confirmação por Gmail para o responsável.
+
+Respostas do webhook:
+
+| Situação | HTTP | Corpo |
+|---|---|---|
+| Pedido novo | 200 | `{"ok":true,"protocolo":"…"}` |
+| Reenvio do mesmo `request_id` | 200 | `{"ok":true,"duplicado":true,"protocolo":"…"}` |
+| Dados inválidos | 422 | `{"ok":false,"erros":[…]}` |
+
+O CORS libera `https://wallfelipe.github.io` e `localhost`/`127.0.0.1` nas portas 8000 e 5500. O webhook ignora robôs pelo user-agent, então para testar com `curl` passe um user-agent de navegador completo (só `Mozilla/5.0` é barrado). Há payloads de exemplo em [`n8n/testes/`](n8n/testes/):
+
+```bash
+curl -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15" -H "Content-Type: application/json" --data @n8n/testes/pedido-valido.json https://wall-unifecaf.app.n8n.cloud/webhook/onda-certa-aulas
+```
+
+Se o n8n estiver fora do ar ou recusar o envio, o formulário mostra a mensagem de erro com os links de WhatsApp da Iris e da Iza, então ninguém fica sem caminho para entrar em contato.
 
 ## Editar conteúdo
 
