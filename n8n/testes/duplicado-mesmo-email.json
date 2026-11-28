@@ -1,0 +1,11 @@
+{
+  "request_id": "teste-0004-mesmo-email",
+  "submitted_at": "2026-11-28T10:00:00.000Z",
+  "source": "teste-manual",
+  "responsavel": { "nome": "Maria S.", "whatsapp": "5512999990000", "email": "Maria.Teste@Example.com" },
+  "aluno": { "nome": "Ana", "idade": 7, "publico": "crianca", "nivel": "nunca_nadou" },
+  "periodos": ["tarde"],
+  "professora_preferida": "iris",
+  "mensagem": "Agora é para a minha filha.",
+  "consentimento_lgpd": true
+}

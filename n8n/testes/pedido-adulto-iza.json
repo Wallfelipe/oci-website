@@ -1,0 +1,13 @@
+{
+  "request_id": "teste-0002-adulto-iza",
+  "submitted_at": "2026-11-27T21:31:00.000Z",
+  "source": "teste-manual",
+  "page_url": "https://wallfelipe.github.io/oci-website/",
+  "responsavel": { "nome": "Carlos Lima", "whatsapp": "5511987650000", "email": null },
+  "aluno": { "nome": "Carlos Lima", "idade": 38, "publico": "adulto", "nivel": "aperfeicoar" },
+  "periodos": ["noite"],
+  "professora_preferida": "iza",
+  "mensagem": "Quero melhorar o nado crawl, sem pressa.",
+  "consentimento_lgpd": true,
+  "user_agent": "curl"
+}

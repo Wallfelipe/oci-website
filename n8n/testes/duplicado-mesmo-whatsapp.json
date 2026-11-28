@@ -1,0 +1,11 @@
+{
+  "request_id": "teste-0005-mesmo-whatsapp",
+  "submitted_at": "2026-11-28T10:01:00.000Z",
+  "source": "teste-manual",
+  "responsavel": { "nome": "Maria Souza", "whatsapp": "(12) 98111-0000", "email": null },
+  "aluno": { "nome": "Pedro", "idade": 4, "publico": "crianca", "nivel": "tem_medo" },
+  "periodos": ["manha"],
+  "professora_preferida": "sem_preferencia",
+  "mensagem": null,
+  "consentimento_lgpd": true
+}
