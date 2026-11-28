@@ -21,15 +21,17 @@ const N8N_WEBHOOK_URL = "https://wall-unifecaf.app.n8n.cloud/webhook/onda-certa-
 
 São dois workflows na instância `wall-unifecaf`:
 
-1. **Onda Certa · 1. Webhook de pedidos de aula**: valida e normaliza o pedido, ignora reenvios com o mesmo `request_id`, salva na data table `onda_certa_pedidos`, responde ao site com o protocolo e chama o workflow 2 sem esperar por ele.
-2. **Onda Certa · 2. Processar pedido (IA + avisos)**: consulta a região do DDD na BrasilAPI, classifica o pedido com IA (prioridade, resumo, tags, professora sugerida e rascunho de WhatsApp), grava a classificação na tabela e avisa a professora no Telegram, com confirmação por Gmail para o responsável.
+1. **Onda Certa · 1. Webhook de pedidos de aula**: valida e normaliza o pedido e lê os contatos já recebidos na planilha Google Sheets **Onda Certa · Contatos** (aba `pedidos`). Se o **e-mail ou o WhatsApp** já estiver lá, o pedido é tratado como duplicado: o webhook responde ao site e soma a tentativa na linha original (`tentativas_repetidas`, `ultima_tentativa_em`). Se o contato for novo, salva a linha, responde com o protocolo e chama o workflow 2 sem esperar por ele.
+2. **Onda Certa · 2. Processar pedido (IA)**: consulta a região do DDD na BrasilAPI e classifica o pedido com IA (prioridade, resumo, tags, professora sugerida e rascunho de WhatsApp). A classificação e um `link_whatsapp`, que abre a conversa com o rascunho pronto, vão para a mesma linha da planilha.
+
+A comparação ignora maiúsculas no e-mail e a formatação do WhatsApp (`(12) 98111-0000`, `12981110000` e `5512981110000` contam como o mesmo número). Pedidos sem e-mail são checados só pelo WhatsApp. O cabeçalho da planilha (26 colunas) está em [`n8n/planilha-pedidos.csv`](n8n/planilha-pedidos.csv): para recriá-la, importe esse arquivo numa aba chamada `pedidos`.
 
 Respostas do webhook:
 
 | Situação | HTTP | Corpo |
 |---|---|---|
-| Pedido novo | 200 | `{"ok":true,"protocolo":"…"}` |
-| Reenvio do mesmo `request_id` | 200 | `{"ok":true,"duplicado":true,"protocolo":"…"}` |
+| Contato novo | 200 | `{"ok":true,"protocolo":"…"}` |
+| E-mail ou WhatsApp já recebido | 200 | `{"ok":true,"duplicado":true,"motivo":"email"\|"whatsapp","protocolo":"…"}` |
 | Dados inválidos | 422 | `{"ok":false,"erros":[…]}` |
 
 O CORS libera `https://wallfelipe.github.io` e `localhost`/`127.0.0.1` nas portas 8000 e 5500. O webhook ignora robôs pelo user-agent, então para testar com `curl` passe um user-agent de navegador completo (só `Mozilla/5.0` é barrado). Há payloads de exemplo em [`n8n/testes/`](n8n/testes/):
