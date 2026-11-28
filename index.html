@@ -559,7 +559,14 @@ footer .links{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
       try {
         const res = await postOnce(payload);
         if (res.ok) {
-          show("ok", `<b>Pedido enviado!</b> A gente vai te chamar no WhatsApp em breve. Protocolo: <code>${esc(requestId.slice(0,8))}</code>`);
+          let data = {};
+          try { data = await res.json(); } catch(e) {}
+          const protocolo = esc(String(data.protocolo || requestId.slice(0,8)));
+          if (data.duplicado) {
+            show("ok", `<b>Já recebemos seu contato!</b> Seu pedido já está com a gente e vamos te chamar no WhatsApp em breve, não precisa enviar de novo. Protocolo: <code>${protocolo}</code>`);
+          } else {
+            show("ok", `<b>Pedido enviado!</b> A gente vai te chamar no WhatsApp em breve. Protocolo: <code>${protocolo}</code>`);
+          }
           form.reset();
           try { localStorage.removeItem("onda-form-draft"); } catch(e) {}
           btn.disabled = false; btn.textContent = "Enviar pedido de aula";
