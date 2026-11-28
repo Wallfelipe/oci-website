@@ -34,7 +34,7 @@ Respostas do webhook:
 | E-mail ou WhatsApp já recebido | 200 | `{"ok":true,"duplicado":true,"motivo":"email"\|"whatsapp","protocolo":"…"}` |
 | Dados inválidos | 422 | `{"ok":false,"erros":[…]}` |
 
-O CORS libera `https://wallfelipe.github.io` e `localhost`/`127.0.0.1` nas portas 8000 e 5500. O webhook ignora robôs pelo user-agent, então para testar com `curl` passe um user-agent de navegador completo (só `Mozilla/5.0` é barrado). Há payloads de exemplo em [`n8n/testes/`](n8n/testes/):
+O CORS libera o site na Vercel (`https://oci-website-eosin.vercel.app`), `https://wallfelipe.github.io` e `localhost`/`127.0.0.1` nas portas 8000 e 5500. O webhook ignora robôs pelo user-agent, então para testar com `curl` passe um user-agent de navegador completo (só `Mozilla/5.0` é barrado). Há payloads de exemplo em [`n8n/testes/`](n8n/testes/):
 
 ```bash
 curl -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15" -H "Content-Type: application/json" --data @n8n/testes/pedido-valido.json https://wall-unifecaf.app.n8n.cloud/webhook/onda-certa-aulas
